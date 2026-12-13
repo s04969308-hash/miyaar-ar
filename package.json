@@ -1,0 +1,12 @@
+{
+  "name": "miyaar-ar",
+  "version": "0.1.0",
+  "description": "Local Arabic localization checks for text and i18next JSON v4",
+  "type": "module",
+  "license": "MIT",
+  "exports": "./dist/core.js",
+  "bin": {"miyaar": "cli.js"},
+  "files": ["dist/core.js","cli.js","README.ar.md"],
+  "scripts": {"test":"node --test tests/*.test.js"},
+  "engines":{"node":">=20"}
+}
