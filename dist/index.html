@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f9fd">
+<meta name="description" content="افحص ترجمتك العربية ونصوص التطبيق وصيغ العدد على جهازك. Arabic translation checker for localization files and plain text.">
+<title>مِعيار • مدقّق الترجمة العربية</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./mark.svg">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="./"><img src="./mark.svg" width="39" height="39" alt=""><b data-t="مِعيار|Miyaar"></b></a>
+<nav><button class="active" id="home" data-i="scan" data-t="المدقّق|Checker"></button><button id="numbers" data-i="grid" data-t="صيغ العدد|Plurals"></button></nav>
+<div class="utility"><button id="help" data-i="book" data-t="دليل الاستخدام|Guide"></button><i></i><button id="lang" data-i="world" data-t="English|العربية"></button></div>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div><h1><span data-t="مدقّق الترجمة |Translation checker "></span><em data-t="العربية|for Arabic"></em></h1>
+<p data-t="اكتشف أخطاء الترجمة والمتغيّرات المفقودة قبل نشر تطبيقك.|Catch localization issues and missing variables before you ship."></p></div>
+<svg class="art" viewBox="0 0 330 160" fill="none" aria-hidden="true">
+<defs>
+ <linearGradient id="face" x2=".9" y2="1"><stop stop-color="#9a80ff"/><stop offset=".6" stop-color="#7545ef"/><stop offset="1" stop-color="#5422c8"/></linearGradient>
+ <linearGradient id="paper" x1="0" x2=".65" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#ece9ff"/></linearGradient>
+ <linearGradient id="aqua" x1="0" x2=".6" y2="1"><stop stop-color="#5ce7ca"/><stop offset="1" stop-color="#16b692"/></linearGradient>
+ <filter id="shadow" x="-60%" y="-60%" width="240%" height="240%"><feDropShadow dx="1" dy="8" stdDeviation="7" flood-color="#4e26ae" flood-opacity=".17"/></filter>
+ <path id="spark" d="M0 0Q2 9 10 10Q2 11 0 20Q-1 11 -10 10Q-1 9 0 0Z"/>
+</defs>
+<ellipse cx="167" cy="86" rx="147" ry="42" transform="rotate(-13 167 86)" stroke="#d6cffa" stroke-width="1.4" stroke-dasharray="4 5"/>
+<path d="M21 83c5 25 74 39 155 32 79-7 133-38 133-58" stroke="#d9d3f9" stroke-width="1.3"/>
+<g transform="translate(166 23) rotate(12 45 45)" filter="url(#shadow)">
+<rect x="1" y="4" width="92" height="96" rx="22" fill="#c9bdf6"/>
+<rect width="92" height="96" rx="22" fill="url(#paper)" stroke="white" stroke-width="2"/>
+<path d="m28 67 17-46h10l18 46H62l-4-11H41l-4 11Zm16-20h11l-6-16Z" fill="#7549eb"/></g>
+<g transform="translate(76 25) rotate(-12 52 52)" filter="url(#shadow)">
+<rect x="-1" y="5" width="106" height="105" rx="25" fill="#5020bf"/>
+<rect width="106" height="105" rx="25" fill="url(#face)" stroke="#a98cff" stroke-width="1.7"/>
+<path d="M65 34Q54 24 43 35Q34 44 47 52L74 42 72 53Q48 59 42 66C33 76 46 85 74 78Q61 92 40 89Q25 86 27 73Q28 64 38 58Q23 48 38 30Q55 13 65 34" fill="white"/></g>
+<g transform="translate(185 112)" filter="url(#shadow)"><circle r="23" fill="url(#aqua)" stroke="white" stroke-width="3"/><path d="m-10 0 7 7L11-7" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<use href="#spark" x="57" y="32" fill="#a58aff"/><use href="#spark" x="278" y="97" fill="#7549ed"/><use href="#spark" transform="translate(154 8) scale(.6)" fill="#34c5a8"/>
+<circle cx="36" cy="114" r="4" fill="#32c5a5"/><circle cx="294" cy="47" r="4" fill="#9968ff"/>
+</svg></section>
+<section class="panel">
+<div class="bar"><div class="switch"><button id="text" class="selected" data-i="type" data-t="نص مباشر|Text"></button><button id="json" data-i="code" data-t="ملفات JSON|JSON files"></button></div>
+<button class="purple" id="sample" data-i="flask" data-t="جرّب مثالًا|Try example"></button></div>
+<div class="edit">
+<div class="field" id="sourceBox"><div class="label"><label for="source"><span data-t="النص الأصلي|Original"></span> <small data-t="اختياري|Optional"></small></label><button data-import="source" data-i="upload" data-t="استيراد|Import"></button></div>
+<textarea id="source" spellcheck="false" dir="ltr" autocapitalize="off" autocorrect="off"></textarea>
+<div class="counter"><span id="sourceCount"></span><button data-copy="source" data-i="copy" aria-label="نسخ"></button></div></div>
+<div class="field" id="targetBox"><div class="label"><label for="target" data-t="الترجمة العربية|Arabic translation"></label><button data-import="target" data-i="upload" data-t="استيراد|Import"></button></div>
+<textarea id="target" spellcheck="false" dir="rtl" autocapitalize="off" autocorrect="off"></textarea>
+<div class="counter"><span id="targetCount"></span><button data-copy="target" data-i="copy" aria-label="نسخ"></button></div></div>
+</div>
+<div id="error" role="alert" hidden></div>
+<div class="actions"><div class="secure" data-i="lock" data-t="يتم الفحص على جهازك فقط|Checked on your device only"></div>
+<button class="clear" id="clear" data-i="trash" data-t="مسح|Clear"></button><button id="check" class="primary" data-i="scan" data-t="فحص الترجمة|Check translation"></button></div>
+<input type="file" id="file" hidden>
+</section>
+<section class="report" id="results" hidden>
+<div class="reportTitle"><h2 data-t="نتائج الفحص|Check results"></h2><button id="export" data-i="download" data-t="تنزيل التقرير|Export report"></button></div>
+<div id="stats"></div><div id="list"></div><button id="more" hidden data-t="عرض المزيد|Show more"></button>
+</section>
+<footer><span data-t="مِعيار  ·  0.1.0|Miyaar  ·  0.1.0"></span><button id="about" data-t="الخصوصية والمصدر|Privacy & source"></button></footer>
+</main>
+<dialog id="popup"><div class="dialoghead"><h2 id="title"></h2><button data-i="close" id="close" aria-label="إغلاق"></button></div><div id="content"></div></dialog>
+<div role="status" id="toast" hidden></div>
+</body></html>
