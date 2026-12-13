@@ -1,0 +1,7 @@
+{
+  "welcome": "Hello {{name}}",
+  "inbox_one": "One message",
+  "inbox_other": "{{count}} messages",
+  "save": "Save",
+  "exit": "Exit"
+}

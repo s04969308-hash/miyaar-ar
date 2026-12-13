@@ -1,0 +1,11 @@
+{
+  "welcome": "مرحبًا {{name}}",
+  "inbox_zero": "لا توجد رسائل",
+  "inbox_one": "رسالة واحدة",
+  "inbox_two": "رسالتان",
+  "inbox_few": "{{count}} رسائل",
+  "inbox_many": "{{count}} رسالة",
+  "inbox_other": "{{count}} رسالة",
+  "save": "حفظ",
+  "exit": "خروج"
+}
